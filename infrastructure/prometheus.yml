@@ -1,0 +1,39 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'loan-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['loan-service:8080']
+        labels:
+          service: 'loan-service'
+
+  - job_name: 'scoring-engine'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['scoring-engine:3000']
+        labels:
+          service: 'scoring-engine'
+
+  - job_name: 'event-processor'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['event-processor:8083']
+        labels:
+          service: 'event-processor'
+
+  - job_name: 'read-model-builder'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['read-model-builder:8084']
+        labels:
+          service: 'read-model-builder'
+
+  - job_name: 'api-gateway'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['api-gateway:8085']
+        labels:
+          service: 'api-gateway'

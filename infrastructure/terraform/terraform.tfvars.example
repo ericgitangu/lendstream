@@ -1,0 +1,4 @@
+project_id  = "your-gcp-project-id"
+region      = "africa-south1"
+db_tier     = "db-f1-micro"
+db_password = "change-me-in-production"

@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nanolend-config
+  namespace: nanolend
+data:
+  SPRING_PROFILES_ACTIVE: docker
+  SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/loan_db
+  SPRING_DATASOURCE_USERNAME: nanolend
+  SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+  SPRING_DATA_REDIS_HOST: redis
+  SCORING_ENGINE_URL: http://scoring-engine:3000
+  CBS_URL: http://mock-cbs:8081
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: nanolend-secrets
+  namespace: nanolend
+type: Opaque
+stringData:
+  SPRING_DATASOURCE_PASSWORD: <CHANGE_ME>
+  JWT_SECRET: <CHANGE_ME>

@@ -1,0 +1,57 @@
+# Java
+target/
+*.class
+*.jar
+*.war
+*.ear
+.settings/
+.project
+.classpath
+
+# Clojure
+.lein-*
+.nrepl-port
+.cpcache/
+classes/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+!*.tfvars.example
+tfplan
+
+# Docker
+.docker/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Build
+build/
+out/
+terraform.tfvars

@@ -1,0 +1,16 @@
+.env
+.env.*
+*.tfvars
+*.tfstate
+.claude/
+.git
+.gitignore
+.idea/
+target/
+classes/
+.lein-*
+.nrepl-port
+*.md
+docs/
+infrastructure/
+frontend/

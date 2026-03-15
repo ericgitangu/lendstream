@@ -1,0 +1,14 @@
+.env
+.env.*
+*.tfvars
+*.tfstate
+.claude/
+.git
+.gitignore
+.idea/
+*.iml
+target/
+*.md
+docs/
+infrastructure/
+frontend/
