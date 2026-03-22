@@ -1,0 +1,39 @@
+spring:
+  datasource:
+    url: ${NEON_LOAN_DB_URL}
+    username: ${NEON_DB_USER}
+    password: ${NEON_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+  flyway:
+    baseline-on-migrate: true
+    baseline-version: 3
+  kafka:
+    # Kafka auto-config disabled in cloud mode — events published via QStash
+    bootstrap-servers: localhost:9092
+    listener:
+      auto-startup: false
+    admin:
+      auto-create: false
+
+nanolend:
+  scoring-engine:
+    url: ${SCORING_ENGINE_URL}
+  cbs:
+    url: ${CBS_URL}
+  jwt:
+    secret: ${JWT_SECRET}
+  publisher-mode: qstash
+  kafka:
+    topic:
+      loan-events: loan-events
+  qstash:
+    url: ${QSTASH_URL}
+    token: ${QSTASH_TOKEN}
+    event-processor-url: ${EVENT_PROCESSOR_URL}
+    read-model-builder-url: ${READ_MODEL_BUILDER_URL}
+
+logging:
+  level:
+    com.nanolend: INFO

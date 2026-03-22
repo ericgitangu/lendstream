@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:tns="http://nanolend.com/cbs/customer"
+                  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                  name="CustomerService"
+                  targetNamespace="http://nanolend.com/cbs/customer">
+
+    <wsdl:types>
+        <xsd:schema>
+            <xsd:import namespace="http://nanolend.com/cbs/customer"
+                        schemaLocation="../xsd/customer.xsd"/>
+        </xsd:schema>
+    </wsdl:types>
+
+    <wsdl:message name="GetCustomerDetailsRequestMessage">
+        <wsdl:part name="parameters" element="tns:GetCustomerDetailsRequest"/>
+    </wsdl:message>
+
+    <wsdl:message name="GetCustomerDetailsResponseMessage">
+        <wsdl:part name="parameters" element="tns:GetCustomerDetailsResponse"/>
+    </wsdl:message>
+
+    <wsdl:portType name="CustomerPortType">
+        <wsdl:operation name="GetCustomerDetails">
+            <wsdl:input message="tns:GetCustomerDetailsRequestMessage"/>
+            <wsdl:output message="tns:GetCustomerDetailsResponseMessage"/>
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <wsdl:binding name="CustomerSoapBinding" type="tns:CustomerPortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="GetCustomerDetails">
+            <soap:operation soapAction="http://nanolend.com/cbs/customer/GetCustomerDetails"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <wsdl:service name="CustomerService">
+        <wsdl:port name="CustomerPort" binding="tns:CustomerSoapBinding">
+            <soap:address location="http://localhost:8081/ws/customer"/>
+        </wsdl:port>
+    </wsdl:service>
+
+</wsdl:definitions>

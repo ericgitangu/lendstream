@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:tns="http://nanolend.com/cbs/transaction"
+                  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                  name="TransactionService"
+                  targetNamespace="http://nanolend.com/cbs/transaction">
+
+    <wsdl:types>
+        <xsd:schema>
+            <xsd:import namespace="http://nanolend.com/cbs/transaction"
+                        schemaLocation="../xsd/transaction.xsd"/>
+        </xsd:schema>
+    </wsdl:types>
+
+    <wsdl:message name="GetTransactionsRequestMessage">
+        <wsdl:part name="parameters" element="tns:GetTransactionsRequest"/>
+    </wsdl:message>
+
+    <wsdl:message name="GetTransactionsResponseMessage">
+        <wsdl:part name="parameters" element="tns:GetTransactionsResponse"/>
+    </wsdl:message>
+
+    <wsdl:portType name="TransactionPortType">
+        <wsdl:operation name="GetTransactions">
+            <wsdl:input message="tns:GetTransactionsRequestMessage"/>
+            <wsdl:output message="tns:GetTransactionsResponseMessage"/>
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <wsdl:binding name="TransactionSoapBinding" type="tns:TransactionPortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="GetTransactions">
+            <soap:operation soapAction="http://nanolend.com/cbs/transaction/GetTransactions"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <wsdl:service name="TransactionService">
+        <wsdl:port name="TransactionPort" binding="tns:TransactionSoapBinding">
+            <soap:address location="http://localhost:8081/ws/transaction"/>
+        </wsdl:port>
+    </wsdl:service>
+
+</wsdl:definitions>

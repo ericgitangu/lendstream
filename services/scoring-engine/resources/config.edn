@@ -1,0 +1,9 @@
+{:server {:port 3000}
+ :database {:jdbc-url "jdbc:postgresql://localhost:5432/scoring_db"
+            :username "nanolend"
+            :password "nanolend"
+            :maximum-pool-size 5
+            :minimum-idle 1
+            :connection-timeout 10000
+            :idle-timeout 300000
+            :max-lifetime 600000}}

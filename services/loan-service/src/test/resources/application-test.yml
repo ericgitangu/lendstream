@@ -1,0 +1,22 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+  flyway:
+    enabled: true
+
+nanolend:
+  scoring-engine:
+    url: http://localhost:3000
+  cbs:
+    url: http://localhost:8081
+  jwt:
+    secret: nanolend-demo-secret-key-change-in-production
+  kafka:
+    topic:
+      loan-events: loan-events-test
+
+logging:
+  level:
+    com.nanolend: DEBUG

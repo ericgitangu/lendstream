@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://nanolend.com/cbs/transaction"
+           targetNamespace="http://nanolend.com/cbs/transaction"
+           elementFormDefault="qualified">
+
+    <xs:element name="GetTransactionsRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="customerNumber" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetTransactionsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="transactions" type="tns:TransactionRecord" maxOccurs="unbounded" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="TransactionRecord">
+        <xs:sequence>
+            <xs:element name="accountNumber" type="xs:string"/>
+            <xs:element name="monthlyBalance" type="xs:decimal"/>
+            <xs:element name="creditTransactionsAmount" type="xs:decimal"/>
+            <xs:element name="debitTransactionsAmount" type="xs:decimal"/>
+            <xs:element name="atmTransactionsNumber" type="xs:int"/>
+            <xs:element name="bouncedChequesDebitNumber" type="xs:int"/>
+            <xs:element name="alternativeChannelTransactions" type="xs:int"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>

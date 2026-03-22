@@ -1,0 +1,42 @@
+downstream:
+  loan-service:
+    url: http://loan-service:8080
+  scoring-engine:
+    url: http://scoring-engine:3000
+  analytics:
+    url: http://read-model-builder:8084
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: loan-service-loans
+          uri: http://loan-service:8080
+          predicates:
+            - Path=/api/loans/**, /api/v1/loans/**
+          filters:
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 10
+                redis-rate-limiter.burstCapacity: 20
+                key-resolver: "#{@ipKeyResolver}"
+        - id: loan-service-subscriptions
+          uri: http://loan-service:8080
+          predicates:
+            - Path=/api/subscriptions/**, /api/v1/subscriptions/**
+        - id: scoring-engine
+          uri: http://scoring-engine:3000
+          predicates:
+            - Path=/api/score/**, /api/v1/score/**
+        - id: analytics
+          uri: http://read-model-builder:8084
+          predicates:
+            - Path=/api/v1/analytics/**
+        - id: dashboard
+          uri: http://dashboard:80
+          predicates:
+            - Path=/**
+  data:
+    redis:
+      host: redis
+      port: 6379

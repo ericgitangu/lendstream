@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/loan_db
+  kafka:
+    bootstrap-servers: kafka:29092
+
+nanolend:
+  scoring-engine:
+    url: http://scoring-engine:3000
+  cbs:
+    url: http://mock-cbs:8081
+
+logging:
+  level:
+    com.nanolend: INFO

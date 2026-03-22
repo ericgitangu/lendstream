@@ -1,0 +1,50 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: loan-service-loans
+          uri: ${LOAN_SERVICE_URL}
+          predicates:
+            - Path=/api/loans/**, /api/v1/loans/**
+          filters:
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 10
+                redis-rate-limiter.burstCapacity: 20
+                key-resolver: "#{@ipKeyResolver}"
+        - id: loan-service-subscriptions
+          uri: ${LOAN_SERVICE_URL}
+          predicates:
+            - Path=/api/subscriptions/**, /api/v1/subscriptions/**
+        - id: scoring-engine
+          uri: ${SCORING_ENGINE_URL}
+          predicates:
+            - Path=/api/score/**, /api/v1/score/**
+        - id: analytics
+          uri: ${ANALYTICS_URL}
+          predicates:
+            - Path=/api/v1/analytics/**
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:5173"
+              - "${VERCEL_DOMAIN:https://nanolend-app.vercel.app}"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+  data:
+    redis:
+      url: ${UPSTASH_REDIS_URL}
+
+jwt:
+  secret: ${JWT_SECRET}
+
+logging:
+  level:
+    com.nanolend: INFO

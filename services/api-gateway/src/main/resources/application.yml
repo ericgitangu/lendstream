@@ -1,0 +1,72 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: loan-service-loans
+          uri: http://localhost:8080
+          predicates:
+            - Path=/api/loans/**, /api/v1/loans/**
+          filters:
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 10
+                redis-rate-limiter.burstCapacity: 20
+                key-resolver: "#{@ipKeyResolver}"
+        - id: loan-service-subscriptions
+          uri: http://localhost:8080
+          predicates:
+            - Path=/api/subscriptions/**, /api/v1/subscriptions/**
+        - id: scoring-engine
+          uri: http://localhost:3000
+          predicates:
+            - Path=/api/score/**, /api/v1/score/**
+        - id: analytics
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api/v1/analytics/**
+        - id: dashboard
+          uri: http://localhost:5173
+          predicates:
+            - Path=/**
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:5173"
+              - "http://localhost:3001"
+              - "http://localhost:3002"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: api-gateway
+
+jwt:
+  secret: ${JWT_SECRET:nanolend-demo-secret-key-change-in-production}
+  expiration-ms: 86400000
