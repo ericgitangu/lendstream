@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: ${NEON_LOAN_DB_URL}
+    username: ${NEON_DB_USER}
+    password: ${NEON_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+  kafka:
+    # Kafka disabled in cloud mode — events received via QStash HTTP push
+    bootstrap-servers: localhost:9092
+    listener:
+      auto-startup: false
+  data:
+    redis:
+      url: ${UPSTASH_REDIS_URL}
+
+nanolend:
+  consumer-mode: http-push
+  qstash:
+    signing-key: ${QSTASH_CURRENT_SIGNING_KEY}
+
+logging:
+  level:
+    com.nanolend: INFO
