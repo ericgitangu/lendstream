@@ -1,0 +1,61 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "panels": [
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 0 },
+      "id": 1,
+      "title": "Circuit Breaker State",
+      "type": "stat",
+      "targets": [{ "expr": "resilience4j_circuitbreaker_state{name=\"scoring-engine\"}", "legendFormat": "{{state}}" }],
+      "options": { "colorMode": "value", "graphMode": "none" }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 6, "w": 8, "x": 8, "y": 0 },
+      "id": 2,
+      "title": "Failure Rate",
+      "type": "gauge",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "thresholds": { "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 0.3 }, { "color": "red", "value": 0.5 }] }
+        }
+      },
+      "targets": [{ "expr": "resilience4j_circuitbreaker_failure_rate{name=\"scoring-engine\"}", "legendFormat": "Failure Rate" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 6, "w": 8, "x": 16, "y": 0 },
+      "id": 3,
+      "title": "Slow Call Rate",
+      "type": "gauge",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "thresholds": { "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 0.3 }, { "color": "red", "value": 0.5 }] }
+        }
+      },
+      "targets": [{ "expr": "resilience4j_circuitbreaker_slow_call_rate{name=\"scoring-engine\"}", "legendFormat": "Slow Call Rate" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 6 },
+      "id": 4,
+      "title": "Circuit Breaker Calls",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(resilience4j_circuitbreaker_calls_seconds_count{name=\"scoring-engine\",kind=\"successful\"}[5m])", "legendFormat": "Successful" },
+        { "expr": "rate(resilience4j_circuitbreaker_calls_seconds_count{name=\"scoring-engine\",kind=\"failed\"}[5m])", "legendFormat": "Failed" },
+        { "expr": "rate(resilience4j_circuitbreaker_calls_seconds_count{name=\"scoring-engine\",kind=\"not_permitted\"}[5m])", "legendFormat": "Not Permitted (Open)" }
+      ]
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "tags": ["nanolend", "resilience"],
+  "time": { "from": "now-1h", "to": "now" },
+  "title": "NanoLend - Circuit Breaker",
+  "uid": "nanolend-circuit-breaker"
+}

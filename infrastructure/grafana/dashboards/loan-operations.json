@@ -1,0 +1,85 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": { "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 40 }, { "color": "green", "value": 60 }] },
+          "unit": "percentunit"
+        }
+      },
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
+      "id": 1,
+      "options": { "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "title": "Loan Approval Rate",
+      "type": "gauge",
+      "targets": [{ "expr": "loan_approval_rate", "legendFormat": "Approval Rate" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "s" }
+      },
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 0 },
+      "id": 2,
+      "title": "Scoring Latency",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(scoring_latency_seconds_sum[5m]) / rate(scoring_latency_seconds_count[5m])", "legendFormat": "Avg Latency" },
+        { "expr": "scoring_latency_seconds_max", "legendFormat": "Max Latency" }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": {} },
+      "gridPos": { "h": 6, "w": 6, "x": 12, "y": 0 },
+      "id": 3,
+      "title": "Active Loans Count",
+      "type": "stat",
+      "targets": [{ "expr": "active_loans_count", "legendFormat": "Active" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "reqps" } },
+      "gridPos": { "h": 6, "w": 6, "x": 18, "y": 0 },
+      "id": 4,
+      "title": "Request Rate",
+      "type": "timeseries",
+      "targets": [{ "expr": "rate(http_server_requests_seconds_count{service=\"loan-service\"}[5m])", "legendFormat": "{{method}} {{uri}}" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 6 },
+      "id": 5,
+      "title": "Request Latency by Endpoint",
+      "type": "timeseries",
+      "targets": [{ "expr": "rate(http_server_requests_seconds_sum{service=\"loan-service\"}[5m]) / rate(http_server_requests_seconds_count{service=\"loan-service\"}[5m])", "legendFormat": "{{method}} {{uri}}" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": {} },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 6 },
+      "id": 6,
+      "title": "Error Rate by Service",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(http_server_requests_seconds_count{status=~\"5..\"}[5m])", "legendFormat": "{{service}} 5xx" },
+        { "expr": "rate(http_server_requests_seconds_count{status=~\"4..\"}[5m])", "legendFormat": "{{service}} 4xx" }
+      ]
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "tags": ["nanolend", "operations"],
+  "templating": { "list": [] },
+  "time": { "from": "now-1h", "to": "now" },
+  "title": "NanoLend - Loan Operations",
+  "uid": "nanolend-loan-ops"
+}

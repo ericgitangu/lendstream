@@ -1,0 +1,60 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "panels": [
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 0 },
+      "id": 1,
+      "title": "Kafka Consumer Rate (event-processor)",
+      "type": "timeseries",
+      "targets": [{ "expr": "rate(spring_kafka_listener_seconds_count{service=\"event-processor\"}[5m])", "legendFormat": "{{service}} messages/sec" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 6, "w": 8, "x": 8, "y": 0 },
+      "id": 2,
+      "title": "Kafka Consumer Rate (read-model-builder)",
+      "type": "timeseries",
+      "targets": [{ "expr": "rate(spring_kafka_listener_seconds_count{service=\"read-model-builder\"}[5m])", "legendFormat": "{{service}} messages/sec" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 6, "w": 8, "x": 16, "y": 0 },
+      "id": 3,
+      "title": "Kafka Producer Rate (loan-service)",
+      "type": "timeseries",
+      "targets": [{ "expr": "rate(spring_kafka_template_seconds_count{service=\"loan-service\"}[5m])", "legendFormat": "{{service}} sends/sec" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "gridPos": { "h": 6, "w": 12, "x": 0, "y": 6 },
+      "id": 4,
+      "title": "Kafka Consumer Processing Time",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(spring_kafka_listener_seconds_sum{service=\"event-processor\"}[5m]) / rate(spring_kafka_listener_seconds_count{service=\"event-processor\"}[5m])", "legendFormat": "event-processor avg" },
+        { "expr": "rate(spring_kafka_listener_seconds_sum{service=\"read-model-builder\"}[5m]) / rate(spring_kafka_listener_seconds_count{service=\"read-model-builder\"}[5m])", "legendFormat": "read-model-builder avg" }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "gridPos": { "h": 6, "w": 12, "x": 12, "y": 6 },
+      "id": 5,
+      "title": "Kafka Producer Send Time",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "rate(spring_kafka_template_seconds_sum{service=\"loan-service\"}[5m]) / rate(spring_kafka_template_seconds_count{service=\"loan-service\"}[5m])", "legendFormat": "loan-service avg send time" },
+        { "expr": "spring_kafka_template_seconds_max{service=\"loan-service\"}", "legendFormat": "loan-service max send time" }
+      ]
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "tags": ["nanolend", "kafka"],
+  "time": { "from": "now-1h", "to": "now" },
+  "title": "NanoLend - Kafka Health",
+  "uid": "nanolend-kafka-health"
+}
